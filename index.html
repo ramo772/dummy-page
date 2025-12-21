@@ -1,12 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+
+  <!-- Intentionally weak CSP (should be flagged) -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;">
+
 </head>
 <body>
-    <h1>Hello, From Tech22 bytes</h1>
-    
+  <h1>Hello, From Tech22 bytes</h1>
+
+  <!-- target=_blank without rel=noopener/noreferrer (should be flagged) -->
+  <p>
+    <a href="https://example.com" target="_blank">Open external link</a>
+  </p>
+
+  <!-- Inline handler (should be flagged) -->
+  <button onclick="console.log('clicked')">Click me</button>
+
+  <!-- DOM XSS sink (should be flagged): innerHTML from location.hash -->
+  <div id="output"></div>
+  <script>
+    document.getElementById("output").innerHTML = location.hash.slice(1);
+  </script>
+
+  <!-- External script without SRI (should be flagged) -->
+  <script src="https://cdn.example.com/some-lib.min.js"></script>
 </body>
 </html>
